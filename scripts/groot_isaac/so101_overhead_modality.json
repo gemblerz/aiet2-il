@@ -1,0 +1,35 @@
+{
+    "state": {
+        "single_arm": {
+            "start": 0,
+            "end": 4
+        },
+        "gripper": {
+            "start": 4,
+            "end": 5
+        }
+    },
+    "action": {
+        "single_arm": {
+            "start": 0,
+            "end": 4
+        },
+        "gripper": {
+            "start": 4,
+            "end": 5
+        }
+    },
+    "video": {
+        "top": {
+            "original_key": "observation.images.top"
+        },
+        "side": {
+            "original_key": "observation.images.side"
+        }
+    },
+    "annotation": {
+        "human.task_description": {
+            "original_key": "task_index"
+        }
+    }
+}
