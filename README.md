@@ -17,6 +17,11 @@
 - Guide: [docs/groot_so101.md](./docs/groot_so101.md)
 - Training script (supports embodiment prompt): [scripts/train_vla_policy.sh](./scripts/train_vla_policy.sh)
 
+## Train GR00T N1.7 with Isaac-GR00T (SO101 overhead)
+
+- Guide: [docs/groot_isaac_so101_overhead.md](./docs/groot_isaac_so101_overhead.md)
+- Finetune script: [scripts/finetune_groot_isaac_so101.sh](./scripts/finetune_groot_isaac_so101.sh)
+
 ## Open-loop evaluation (SmolVLA + Pi0.5)
 
 - Guide: [docs/open_loop_eval_smolvla_pi05.md](./docs/open_loop_eval_smolvla_pi05.md)
