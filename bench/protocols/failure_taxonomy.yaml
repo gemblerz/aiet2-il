@@ -1,0 +1,38 @@
+# A6 failure taxonomy (v0), adopted from Yu & Qiu (arXiv:2606.08881) with the labelling defect fixed.
+schema: aiet.failure_taxonomy/v0
+version: 1
+
+# Labelling scheme, chosen explicitly (A6): MULTI-LABEL WITH A PRIMARY MODE.
+#   - failure_modes: every mode observed in the failed trial (multi-label share; rows may sum > 100%)
+#   - primary_failure: the one mode that caused the failure (single-label share; sums to 100%)
+labelling: multi_label_with_primary
+
+# Decision order when unsure (apply top to bottom; first match is the primary):
+decision_tree:
+  - "Did the policy act as if a step succeeded when it had not (e.g. transport an empty gripper)? -> state_mismatch"
+  - "Was the grasp never established, or lost during motion? -> grasp_instability"
+  - "Did the arm repeat or oscillate for >= ~3 s with no progress? -> repetition_loop"
+  - "Was the motion correct but the final placement off by a small margin? -> precision_misalignment"
+  - "None of the above -> other (describe in notes)"
+
+modes:
+  - code: g
+    name: grasp_instability
+    aggregate: execution
+    definition: "Failure to establish or maintain a stable grasp; slippage during manipulation."
+  - code: r
+    name: repetition_loop
+    aggregate: execution
+    definition: "Repeated or oscillatory action sequences making no meaningful progress."
+  - code: s
+    name: state_mismatch
+    aggregate: semantic
+    definition: "Acts on an internal task state inconsistent with the scene and does not detect it."
+  - code: p
+    name: precision_misalignment
+    aggregate: null        # reported separately, not aggregated (task-specific)
+    definition: "Positioning insufficient under tight spatial constraints despite otherwise correct execution."
+  - code: o
+    name: other
+    aggregate: null
+    definition: "None of the above. Describe in notes; recurring 'other' notes are taxonomy-change candidates."

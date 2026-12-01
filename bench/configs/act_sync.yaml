@@ -1,0 +1,14 @@
+# A3 benchmark config: one checkpoint + one fully specified control stack.
+config_id: act_sync
+policy:
+  path: ./artifacts/train/act_so101_overhead/checkpoints/last/pretrained_model   # edit or pass --policy-path
+  family: act
+control_stack:
+  inference: sync                # blocking forward inside the tick; ACT is fast enough
+  fps: 30
+  interpolation_multiplier: 1
+  runtime: eager                 # eager | torch_compile
+  device: cuda
+  placement: on_device
+  denoising_steps: null          # not applicable to ACT
+lerobot_overrides: {}

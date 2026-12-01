@@ -1,0 +1,15 @@
+config_id: smolvla_rtc_h10_q30
+policy:
+  path: ./artifacts/train/smolvla_dominicdx_so101_overhead_e8/checkpoints/008594/pretrained_model
+  family: smolvla
+control_stack:
+  inference: rtc                 # async Real-Time Chunking (deploy guide A.3)
+  fps: 30
+  interpolation_multiplier: 1
+  execution_horizon: 10          # RTC guidance prefix length
+  queue_threshold: 30            # LeRobot replans when queue depth <= this (default 30)
+  runtime: eager
+  device: cuda
+  placement: on_device
+  denoising_steps: null          # null = checkpoint default (recorded from the loaded policy)
+lerobot_overrides: {}

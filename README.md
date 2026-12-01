@@ -26,3 +26,17 @@
 
 - Guide: [docs/open_loop_eval_smolvla_pi05.md](./docs/open_loop_eval_smolvla_pi05.md)
 - Eval script: [scripts/open_loop_eval.py](./scripts/open_loop_eval.py)
+
+## Deploy trained policies on SO-101 hardware
+
+- Guide: [docs/deploy_so101_hardware.md](./docs/deploy_so101_hardware.md)
+
+## Benchmarking VLA fidelity vs success rate
+
+- Design doc: [benchmark.md](./docs/benchmark-draft/benchmark.md)
+
+## AIET cross-testbed benchmarking framework (PHY / NU / FAMU)
+
+- Action plan: [benchmark-actions.md](./docs/benchmark-draft/benchmark-actions.md)
+- Implementation (v0.1, SO-101 pilot): [docs/benchmark_framework_implementation.md](./docs/benchmark_framework_implementation.md)
+- Harness package: [aiet_bench/](./aiet_bench/) · protocol files: [bench/](./bench/)

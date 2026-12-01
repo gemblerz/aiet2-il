@@ -1,0 +1,42 @@
+# A4 task specification (v0). Pilot task: the task the so101_overhead checkpoints were trained on.
+schema: aiet.task/v0
+task_id: so101_pick_place_flask
+version: 1
+instruction: "Pick up the target and place it in the flask"   # must equal the training task string
+execution_dimension: control_fidelity
+anchor_task: true            # candidate D1 reference task if pilot success lands in 20-80%
+timeout_s: 60
+
+# Ordered, ordinal rubric (benchmark.md §4.5). `stage` is the E4 terminal stage.
+rubric:
+  - {score: 0, label: no_approach,     stage: none,      desc: "No meaningful approach to the target"}
+  - {score: 1, label: grasp_attempted, stage: approach,  desc: "Approached and attempted a grasp, did not secure it"}
+  - {score: 2, label: grasped_lifted,  stage: grasp,     desc: "Grasped and lifted, dropped before the flask"}
+  - {score: 3, label: transported,     stage: transport, desc: "Carried over the flask, released outside it"}
+  - {score: 4, label: placed,          stage: place,     desc: "Target placed in the flask"}
+success_score: 4
+
+# Pre-declared scoring rules for edge cases (benchmark.md §4.5 review comment).
+scoring_rules:
+  timeout: "score the furthest stage reached before the timeout"
+  protective_stop_or_intervention: "score the stage reached before the stop; mark intervention=y"
+  repeated_grasps: "score the furthest stage reached; log a recovery event per re-grasp opportunity"
+  accidental_placement: "counts as placed (4) only if the target ends inside the flask and stays there"
+  partial_entry: "target resting on the rim / partly inside = 3"
+
+# Bundle factors (C1). Mark the positions on the mat; a bundle is a seeded draw of these.
+initial_conditions:
+  target_position: [P1, P2, P3, P4, P5, P6]   # mat marks inside the training distribution
+  target_yaw_deg: [0, 90]
+
+recovery_opportunity: >
+  An intermediate execution failure from which continuing is still possible: target dropped
+  or slipped within reach, grasp missed with the target undisturbed, target knocked to a new
+  pose still reachable. Count one opportunity per such event.
+recovery_success: >
+  Valid task state restored AND progress resumed (e.g. target re-grasped and lifted) with no
+  human contact. A recovery after a human touch is not a recovery; mark intervention=y.
+reset_procedure: >
+  Arm returns home automatically. Place the target at the listed mark and yaw, flask at its
+  fixed mark, clear any debris. Do not touch the arm.
+permitted_intervention: "Safety stops only (type x + Enter). Any human contact ends autonomy for scoring."

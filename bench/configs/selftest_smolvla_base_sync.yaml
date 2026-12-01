@@ -1,0 +1,16 @@
+# Self-test only (use with --mock). The public SmolVLA base checkpoint takes 6-D state, which matches
+# the mock SO-101's six motors; its camera1/camera2 inputs are fed from the site's top/side cameras.
+config_id: selftest_smolvla_base_sync
+policy:
+  path: lerobot/smolvla_base
+  family: smolvla
+control_stack:
+  inference: sync
+  fps: 30
+  interpolation_multiplier: 1
+  runtime: eager
+  device: cuda
+  placement: on_device
+  denoising_steps: null
+lerobot_overrides:
+  rename_map: {observation.images.top: observation.images.camera1, observation.images.side: observation.images.camera2}

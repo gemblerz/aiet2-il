@@ -1,0 +1,15 @@
+config_id: pi05_rtc_h10_q30
+policy:
+  path: ./artifacts/train/pi05_dominicdx_so101_overhead_e8/checkpoints/last/pretrained_model
+  family: pi05
+control_stack:
+  inference: rtc
+  fps: 30
+  interpolation_multiplier: 1
+  execution_horizon: 10
+  queue_threshold: 30
+  runtime: eager
+  device: cuda
+  placement: on_device
+  denoising_steps: null
+lerobot_overrides: {}

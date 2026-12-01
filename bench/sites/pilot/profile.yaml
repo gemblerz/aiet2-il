@@ -1,0 +1,35 @@
+# A2 site profile (v0 subset). Copy this directory to bench/sites/<phy|nu|famu>/ per site.
+# Bump profile_version on ANY change (robot, cameras, GPU, mounting, network): F2 / D1 re-anchor.
+schema: aiet.site_profile/v0
+site_id: pilot
+profile_version: 1
+
+embodiment:
+  robot_type: so101_follower
+  robot_id: so101_overhead_follower        # selects the cached LeRobot calibration file
+  port: /dev/ttyACM0
+  dof: "5 arm + gripper on hardware; so101_overhead checkpoints use 4 arm joints + gripper (no wrist_roll)"
+  max_relative_target: null                 # deg per command; set (e.g. 10) for extra safety
+  home_pose: null                           # {shoulder_pan: 0, ...}; null = pose at session start
+
+cameras:                                    # must match the training framing (deploy guide step 3)
+  top:  {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}
+  side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30}
+
+compute:
+  inference_device: "NVIDIA RTX 5000 Ada Generation"   # exact model, never a class; checked at run time
+  power_mode: null                          # Jetson-class only: nvpmodel mode + clocks
+  power_measurement: nvml_gpu_board         # none | nvml_gpu_board | inline_meter
+
+placement:
+  mode: on_device                           # on_device | edge_server | cloud
+  link: none                                # none | ethernet_1g | wifi6 | 5g | ...
+  rtt_ms: null
+  up_mbps: null
+  down_mbps: null
+
+operator_model:
+  operators: 1
+  blinded_scoring: deferred                 # inline | deferred (score --blind)
+
+fingerprint_dir: bench/sites/pilot/fingerprints
